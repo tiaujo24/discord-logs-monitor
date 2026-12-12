@@ -27,4 +27,5 @@ export type NavSection =
   | 'moderation'
   | 'roles'
   | 'channels'
-  | 'settings';
+  | 'settings'
+  | 'admin';

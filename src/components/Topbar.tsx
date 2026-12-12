@@ -11,6 +11,7 @@ const sectionTitles: Record<NavSection, string> = {
   roles: 'Role Logs',
   channels: 'Channel Logs',
   settings: 'Settings',
+  admin: 'Administrador',
 };
 
 interface TopbarProps {

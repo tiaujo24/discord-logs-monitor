@@ -92,13 +92,43 @@ export default function Sidebar({ activeSection, onNavigate, onLogout, mobileOpe
           <button className="nav-item" style={{ width: '100%', border: 'none', textAlign: 'left', marginBottom: 8, background: 'none' }}>
             <HelpCircle size={16} /> Ajuda e suporte
           </button>
-          <div style={{ background: 'rgba(13,22,35,0.6)', border: '1px solid rgba(34,50,70,0.5)', borderRadius: 8, padding: '8px 10px', display: 'flex', alignItems: 'center', gap: 8, marginBottom: 6 }}>
+          <div
+            style={{
+              background: activeSection === 'admin' ? 'rgba(28,224,189,0.08)' : 'rgba(13,22,35,0.6)',
+              border: activeSection === 'admin' ? '1px solid rgba(28,224,189,0.35)' : '1px solid rgba(34,50,70,0.5)',
+              borderRadius: 8,
+              padding: '8px 10px',
+              display: 'flex',
+              alignItems: 'center',
+              gap: 8,
+              marginBottom: 6,
+            }}
+          >
             <div style={{ width: 28, height: 28, borderRadius: 7, background: 'rgba(28,224,189,0.1)', border: '1px solid rgba(28,224,189,0.2)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontFamily: '"Space Grotesk", sans-serif', fontWeight: 700, fontSize: 11, color: '#1ce0bd' }}>A</div>
             <div style={{ flex: 1, minWidth: 0 }}>
               <div style={{ fontSize: 12, fontWeight: 600, color: '#e2eaf5' }}>Administrador</div>
               <div style={{ fontSize: 10, color: '#4a6580' }}>Acesso ao painel</div>
             </div>
-            <span style={{ fontSize: 16, color: '#4a6580', cursor: 'pointer' }}>···</span>
+            <button
+              type="button"
+              onClick={() => {
+                onNavigate('admin');
+                if (mobileOpen) onMobileToggle();
+              }}
+              aria-label="Abrir painel de administrador"
+              title="Abrir painel de administrador"
+              style={{
+                fontSize: 16,
+                color: activeSection === 'admin' ? '#1ce0bd' : '#4a6580',
+                cursor: 'pointer',
+                background: 'none',
+                border: 'none',
+                padding: '2px 4px',
+                lineHeight: 1,
+              }}
+            >
+              ···
+            </button>
           </div>
           <button className="nav-item" onClick={onLogout} style={{ width: '100%', border: 'none', textAlign: 'left', background: 'none', color: '#ff5966' }}>
             <LogOut size={16} /> Sair

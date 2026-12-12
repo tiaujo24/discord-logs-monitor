@@ -13,6 +13,7 @@ import ModerationLogsPage from '@/pages/ModerationLogsPage';
 import RoleLogsPage from '@/pages/RoleLogsPage';
 import ChannelLogsPage from '@/pages/ChannelLogsPage';
 import SettingsPage from '@/pages/SettingsPage';
+import AdminPage from '@/pages/AdminPage';
 import { Zap } from 'lucide-react';
 
 type AppState = 'loading' | 'auth' | 'unauthorized' | 'dashboard';
@@ -173,6 +174,7 @@ export default function App() {
           {activeSection === 'roles' && <RoleLogsPage />}
           {activeSection === 'channels' && <ChannelLogsPage />}
           {activeSection === 'settings' && <SettingsPage />}
+          {activeSection === 'admin' && <AdminPage />}
         </main>
       </div>
     </div>
